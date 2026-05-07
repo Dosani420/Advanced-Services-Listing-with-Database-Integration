@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'services/css/services.css' %}">
+</head>
+<body>
+  <div class="bg-orb bg-orb-one"></div>
+  <div class="bg-orb bg-orb-two"></div>
+
+  <main class="container">
+    <header class="hero">
+      <p class="eyebrow">Business Services</p>
+      <h1>Solutions That Scale With Your Team</h1>
+      <p class="subtitle">Explore web, AI, and mobile services with live filtering and instant detail access.</p>
+    </header>
+
+    <section class="controls" aria-label="Service filters">
+      <div id="categoryButtons" class="category-buttons"></div>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Search by title, category, or keyword..." aria-label="Search services">
+      </div>
+    </section>
+
+    <section id="loadingState" class="state hidden" aria-live="polite">
+      <div class="spinner"></div>
+      <p>Loading services...</p>
+    </section>
+
+    <section id="errorState" class="state error hidden" aria-live="assertive">
+      <p>Something went wrong while loading services. Please try again.</p>
+      <button id="retryBtn" class="btn btn-secondary" type="button">Retry</button>
+    </section>
+
+    <section id="emptyState" class="state hidden" aria-live="polite">
+      <p>No services match your current filters.</p>
+    </section>
+
+    <section id="servicesGrid" class="grid" aria-live="polite"></section>
+
+    <nav id="pagination" class="pagination" aria-label="Services pages"></nav>
+  </main>
+
+  <script src="{% static 'services/js/services-list.js' %}" defer></script>
+</body>
+</html>
